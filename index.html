@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flexweg Deployer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,9 +64,13 @@ iframe{width:100%;height:100%;border:0;background:#fff;transition:width .3s}
 #qr{display:flex;justify-content:center;margin-top:12px}#qr canvas,#qr img{background:#fff;padding:8px;border-radius:8px}
 .note{margin-top:10px;font-size:.8rem;color:var(--mu);text-align:center}
 .hist{margin-top:22px}.hist h2{font-size:1rem;margin-bottom:10px}
-.item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);margin-bottom:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 10px;align-items:center;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);margin-bottom:8px}
+.item .fn{overflow-wrap:anywhere}
+.item .meta{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;min-width:0}
+.item .meta small{flex:1 1 180px;min-width:0;line-height:1.5}
+.item .acts{display:flex;gap:6px;margin-left:auto;flex-shrink:0}
 .item .fn{grid-column:1/-1;font-weight:600;font-size:.85rem;color:var(--tx,#fff);word-break:break-all}
-.item a{font:.85rem var(--mono);color:var(--ac);text-decoration:none;word-break:break-all}
+.item a{font:.85rem var(--mono);color:var(--ac);text-decoration:none;overflow-wrap:anywhere;word-break:break-all;min-width:0}
 .item.dead a{color:var(--mu);text-decoration:line-through;pointer-events:none}
 .item small{color:var(--mu);font-size:.75rem}
 .item .meter{grid-column:1/-1;height:3px;border-radius:3px;background:var(--ln);overflow:hidden}
@@ -97,6 +101,44 @@ button,.drop{-webkit-tap-highlight-color:transparent;transition:transform .18s c
 .drop:hover em,.drop.over em{transform:translateY(-4px)}
 .res:not([hidden]){animation:rin .35s ease both}
 @keyframes rin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== Responsive mobile ===== */
+body{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.foot2{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.res .row{min-width:0}
+@media(hover:none){.go kbd{display:none}}
+@media(max-width:600px){
+ body{padding:14px max(14px,env(safe-area-inset-right)) calc(76px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ header{margin-bottom:16px;gap:10px}
+ .logo{font-size:1.6rem}
+ .sub{font-size:.85rem}
+ .grid{gap:14px}
+ .bar{padding:8px}
+ .tabs{flex:1 1 100%}
+ .tabs button{flex:1;padding:9px 10px}
+ #codeTools{width:100%}
+ #codeTools .chip{flex:1;min-height:40px}
+ textarea{height:300px;font-size:16px;padding:12px}
+ .drop{margin:10px;padding:36px 14px}
+ .stage{height:360px}
+ #pvTools{width:100%;justify-content:space-between}
+ #pvTools .seg{flex:1}#pvTools .seg button{flex:1}
+ .stage.t iframe,.stage.m iframe{max-width:100%}
+ .provrow{margin-top:14px}
+ .provrow .sub{flex:1 1 100%}
+ #provs{width:100%}#provs button{flex:1;min-height:40px}
+ .go{padding:15px;margin-top:10px}
+ .res{padding:14px}
+ .url{font-size:.8rem}
+ .res .row button{min-height:42px;flex:1 1 calc(50% - 6px)}
+ .hist{margin-top:18px}
+ .item{padding:12px}
+ .item .meta small{flex-basis:100%}
+ .item .acts{width:100%;margin-left:0}
+ .item .acts .chip{flex:1;min-height:40px}
+ .toast{bottom:calc(72px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px);text-align:center}
+}
+@media(max-width:360px){.logo{font-size:1.4rem}.seg button{padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
 </style>
 </head>
@@ -283,13 +325,13 @@ function renderHist(){
   const ttl=h.ttl===undefined?60:h.ttl,left=ttl?Math.max(0,ttl-(Date.now()-h.ts)/60000):Infinity,dead=ttl&&left<=0;
   const pname=(PROV[h.prov]||PROV.flexweg).name,d=document.createElement('div');d.className='item'+(dead?' dead':'');
   const a=document.createElement('a');a.href=h.url;a.target='_blank';a.rel='noopener';a.textContent=h.url;
-  const row=document.createElement('div');row.className='row';const s=document.createElement('small');
+  const row=document.createElement('div');row.className='meta';const s=document.createElement('small');
   const lt=!ttl?'':dead?t('dead'):left>=120?Math.ceil(left/60)+' h':Math.ceil(left)+' '+t('left');
   const cd=new Date(h.ts).toLocaleString(({fr:'fr-FR',en:'en-GB',it:'it-IT',tr:'tr-TR'})[lang]||undefined,{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   s.textContent=[cd,pname,lt,fmt(h.size)].filter(Boolean).join(' · ');
   const c=document.createElement('button');c.className='chip';c.textContent='⧉';c.title=t('copy');c.onclick=()=>copy(h.url);c.hidden=!!dead;
   const x=document.createElement('button');x.className='chip';x.textContent='✕';x.title=t('del');x.onclick=()=>{hist.splice(i,1);store.set('fw_hist',hist);renderHist()};
-  row.append(s,c,x);
+  const acts=document.createElement('div');acts.className='acts';acts.append(c,x);row.append(s,acts);
   if(h.name){const n=document.createElement('div');n.className='fn';n.textContent='📄 '+h.name;d.append(n)}
   d.append(a,row);
   if(ttl){const m=document.createElement('div');m.className='meter';m.innerHTML='<i style="width:'+(left/ttl*100)+'%"></i>';d.append(m)}
