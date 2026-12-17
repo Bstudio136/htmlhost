@@ -65,6 +65,7 @@ iframe{width:100%;height:100%;border:0;background:#fff;transition:width .3s}
 .note{margin-top:10px;font-size:.8rem;color:var(--mu);text-align:center}
 .hist{margin-top:22px}.hist h2{font-size:1rem;margin-bottom:10px}
 .item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);margin-bottom:8px}
+.item .fn{grid-column:1/-1;font-weight:600;font-size:.85rem;color:var(--tx,#fff);word-break:break-all}
 .item a{font:.85rem var(--mono);color:var(--ac);text-decoration:none;word-break:break-all}
 .item.dead a{color:var(--mu);text-decoration:line-through;pointer-events:none}
 .item small{color:var(--mu);font-size:.75rem}
@@ -133,7 +134,7 @@ flexweg:{name:'Flexweg',tag:'60 min',ttl:60,url:'https://www.flexweg.com/ai/publ
 cordium:{name:'Cordium',tag:'∞',ttl:null,url:'https://cordium.best/api/projects',body:h=>({title:'Flexweg page',html:h})}
 };
 const API_TIMEOUT=25000,$=id=>document.getElementById(id);
-let lang='fr',tab='code',fileHtml='',lastUrl='',lastProv='flexweg',hist=[],prov='flexweg';
+let lang='fr',tab='code',fileHtml='',fileName='',lastName='',lastUrl='',lastProv='flexweg',hist=[],prov='flexweg';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const t=k=>L[lang][k];
 const noteKey=p=>p.ttl===null?'expNone':p.ttl===60?'exp60':p.ttl===1440?'exp24':'expX';
@@ -212,11 +213,11 @@ fin.onchange=e=>e.target.files[0]&&readFile(e.target.files[0]);
 function readFile(f){
  if(!/\.html?$/i.test(f.name)&&f.type!=='text/html'){toast(t('bad'));return}
  const r=new FileReader();r.onload=e=>{
-  fileHtml=e.target.result;$('fname').textContent='📄 '+f.name+' · '+fmt(f.size);$('fname').dataset.name=1;$('finfo').hidden=false;
+  fileHtml=e.target.result;fileName=f.name;$('fname').textContent='📄 '+f.name+' · '+fmt(f.size);$('fname').dataset.name=1;$('finfo').hidden=false;
   if(tab!=='file')document.querySelector('[data-tab=file]').click();stats();preview();
  };r.readAsText(f);
 }
-$('fclr').onclick=()=>{fileHtml='';fin.value='';$('finfo').hidden=true;$('fname').dataset.name='';stats();preview()};
+$('fclr').onclick=()=>{fileHtml='';fileName='';fin.value='';$('finfo').hidden=true;$('fname').dataset.name='';stats();preview()};
 ['dragover','dragenter'].forEach(ev=>addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)readFile(f)});
@@ -230,14 +231,15 @@ async function deploy(){
   const raw=await r.text();if(!r.ok)throw new Error(p.name+' · HTTP '+r.status+': '+raw.slice(0,200));
   let d;try{d=JSON.parse(raw)}catch(e){d=/^https?:\/\//.test(raw.trim())?{url:raw.trim()}:null}
   const url=pickUrl(d);if(!url)throw new Error(t('badresp'));
-  lastUrl=url;lastProv=pk;const ex=pickExpiry(d),ttl=ex?Math.max(1,Math.round((ex-Date.now())/60000)):p.ttl;
-  hist.unshift({url,ts:Date.now(),size:new Blob([html]).size,prov:pk,ttl});hist=hist.slice(0,10);store.set('fw_hist',hist);
+  const nm=tab==='file'&&fileName?fileName:((html.match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1]||'').trim()||t('pasted');
+  lastName=nm;lastUrl=url;lastProv=pk;const ex=pickExpiry(d),ttl=ex?Math.max(1,Math.round((ex-Date.now())/60000)):p.ttl;
+  hist.unshift({url,name:nm,ts:Date.now(),size:new Blob([html]).size,prov:pk,ttl});hist=hist.slice(0,10);store.set('fw_hist',hist);
   showRes(true,url);renderHist();
  }catch(err){showRes(false,err.name==='AbortError'?t('timeout'):err.message)}
  finally{clearTimeout(to);go.disabled=false;go.classList.remove('busy');$('goTxt').textContent=t('deploy')}
 }
 function showRes(ok,msg){
- const r=$('res');r.hidden=false;r.classList.toggle('bad',!ok);$('resT').textContent=(ok?'✅ ':'❌ ')+t(ok?'ok':'fail');
+ const r=$('res');r.hidden=false;r.classList.toggle('bad',!ok);$('resT').textContent=(ok?'✅ ':'❌ ')+t(ok?'ok':'fail')+(ok&&lastName?' — '+lastName:'');
  const u=$('resU');u.textContent=msg;if(ok)u.href=msg;else u.removeAttribute('href');
  $('resN').textContent=t(noteKey(PROV[lastProv]));$('resA').hidden=!ok;$('resN').hidden=!ok;$('qr').hidden=true;$('qr').innerHTML='';
  r.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -268,7 +270,9 @@ function renderHist(){
   s.textContent=[cd,pname,lt,fmt(h.size)].filter(Boolean).join(' · ');
   const c=document.createElement('button');c.className='chip';c.textContent='⧉';c.title=t('copy');c.onclick=()=>copy(h.url);c.hidden=!!dead;
   const x=document.createElement('button');x.className='chip';x.textContent='✕';x.title=t('del');x.onclick=()=>{hist.splice(i,1);store.set('fw_hist',hist);renderHist()};
-  row.append(s,c,x);d.append(a,row);
+  row.append(s,c,x);
+  if(h.name){const n=document.createElement('div');n.className='fn';n.textContent='📄 '+h.name;d.append(n)}
+  d.append(a,row);
   if(ttl){const m=document.createElement('div');m.className='meter';m.innerHTML='<i style="width:'+(left/ttl*100)+'%"></i>';d.append(m)}
   box.append(d);
  });
