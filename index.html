@@ -78,6 +78,25 @@ iframe{width:100%;height:100%;border:0;background:#fff;transition:width .3s}
 .foot2{position:fixed;left:0;right:0;bottom:0;padding:12px;text-align:center;font-size:.82rem;color:var(--mu);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--ln);z-index:20}
 .foot2 a{color:var(--ac);font-weight:700;text-decoration:none}
 [hidden]{display:none!important}
+/* Animations boutons : uniquement transform/opacity/couleurs (GPU, fluide) */
+button,.drop{-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.34,1.56,.64,1),color .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .2s ease,filter .2s ease,opacity .2s ease}
+.chip:hover,.seg button:hover,.tabs button:hover,.fileinfo button:hover{transform:translateY(-2px)}
+.chip:active,.seg button:active,.tabs button:active,.fileinfo button:active{transform:translateY(0) scale(.94);transition-duration:.08s}
+.tabs button:not(.on):hover{color:var(--tx)}
+.seg button.on,.tabs button.on{animation:pop .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(.88)}100%{transform:scale(1)}}
+.go{position:relative;overflow:hidden}
+.go:hover{transform:translateY(-2px)}
+.go:active{transform:translateY(0) scale(.98);transition-duration:.08s}
+.go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg) translateX(0);opacity:0;pointer-events:none}
+.go:hover:not(:disabled)::after{animation:shine .9s ease}
+@keyframes shine{0%{opacity:1;transform:skewX(-20deg) translateX(0)}100%{opacity:1;transform:skewX(-20deg) translateX(520%)}}
+.go:disabled:hover{transform:none}
+.drop:hover{transform:scale(1.005)}
+.drop em{display:inline-block;transition:transform .25s ease}
+.drop:hover em,.drop.over em{transform:translateY(-4px)}
+.res:not([hidden]){animation:rin .35s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
 </style>
 </head>
