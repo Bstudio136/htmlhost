@@ -322,7 +322,7 @@ function renderHist(){
  const box=$('list');box.innerHTML='';
  if(!hist.length){const p=document.createElement('p');p.className='empty';p.textContent=t('none');box.append(p);return}
  hist.forEach((h,i)=>{
-  const ttl=h.ttl===undefined?1440:h.ttl,left=ttl?Math.max(0,ttl-(Date.now()-h.ts)/60000):Infinity,dead=ttl&&left<=0
+  const ttl=h.ttl===undefined?60:h.ttl,left=ttl?Math.max(0,ttl-(Date.now()-h.ts)/60000):Infinity,dead=ttl&&left<=0;
   const pname=(PROV[h.prov]||PROV.flexweg).name,d=document.createElement('div');d.className='item'+(dead?' dead':'');
   const a=document.createElement('a');a.href=h.url;a.target='_blank';a.rel='noopener';a.textContent=h.url;
   const row=document.createElement('div');row.className='meta';const s=document.createElement('small');
@@ -340,6 +340,9 @@ function renderHist(){
 }
 setInterval(renderHist,30000);
 hist=store.get('fw_hist',[]);
+/* Migration des anciens déploiements Flexweg : la durée est désormais de 24 h. */
+hist=hist.map(h=>h&&h.prov==='flexweg'&&(h.ttl===60||h.ttl===undefined)?{...h,ttl:1440}:h);
+store.set('fw_hist',hist);
 setTheme(store.get('fw_theme',matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
 $('src').value=store.get('fw_draft','');setProv(store.get('fw_prov','flexweg'));
 const nl=(navigator.language||'fr').slice(0,2);setLang(store.get('fw_lang',L[nl]?nl:'fr'));
