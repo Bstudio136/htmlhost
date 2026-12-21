@@ -340,8 +340,8 @@ function renderHist(){
 }
 setInterval(renderHist,30000);
 hist=store.get('fw_hist',[]);
-/* Migration des anciens déploiements Flexweg : la durée est désormais de 24 h. */
-hist=hist.map(h=>h&&h.prov==='flexweg'&&(h.ttl===60||h.ttl===undefined)?{...h,ttl:1440}:h);
+/* Migration des anciens déploiements Flexweg : la durée est désormais de 72 h. */
+hist=hist.map(h=>h&&h.prov==='flexweg'&&(h.ttl===60||h.ttl===1440||h.ttl===undefined)?{...h,ttl:4320}:h);
 store.set('fw_hist',hist);
 setTheme(store.get('fw_theme',matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
 $('src').value=store.get('fw_draft','');setProv(store.get('fw_prov','flexweg'));
