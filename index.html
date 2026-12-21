@@ -36,6 +36,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;fl
 .chip{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:.8rem;color:var(--mu)}
 .chip:hover{color:var(--tx);border-color:var(--ac);box-shadow:0 0 12px rgba(168,85,247,.12)}
 .row{display:flex;gap:6px;flex-wrap:wrap}
+#pname{display:block;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--ln);outline:0;background:var(--sf);color:var(--tx);font:inherit;font-size:16px;padding:10px 14px}
+#pname:focus{border-bottom-color:var(--ac)}
 textarea{display:block;width:100%;height:420px;resize:vertical;border:0;outline:0;background:var(--sf);color:var(--tx);font:.86rem/1.6 var(--mono);padding:14px;tab-size:2}
 .drop{margin:14px;border:2px dashed var(--ln);border-radius:12px;padding:56px 20px;text-align:center;cursor:pointer;transition:.2s}
 .drop:hover,.drop.over{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent);box-shadow:inset 0 0 25px rgba(168,85,247,.08)}
@@ -154,7 +156,7 @@ body{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env
       <div class="tabs" role="tablist"><button class="on" data-tab="code" data-i="tabCode"></button><button data-tab="file" data-i="tabFile"></button></div>
       <div class="row" id="codeTools"><button class="chip" id="pasteBtn" data-i="paste"></button><button class="chip" id="tplBtn" data-i="tpl"></button><button class="chip" id="clrBtn" data-i="clear"></button></div>
     </div>
-    <div id="paneCode"><textarea id="src" spellcheck="false" aria-label="HTML" placeholder="<!DOCTYPE html>&#10;<html>&#10;  <body>&#10;    <h1>Bonjour</h1>&#10;  </body>&#10;</html>"></textarea></div>
+    <div id="paneCode"><input type="text" id="pname" maxlength="60" autocomplete="off"><textarea id="src" spellcheck="false" aria-label="HTML" placeholder="<!DOCTYPE html>&#10;<html>&#10;  <body>&#10;    <h1>Bonjour</h1>&#10;  </body>&#10;</html>"></textarea></div>
     <div id="paneFile" hidden>
       <div class="drop" id="drop" tabindex="0" role="button"><em>⬆</em><b data-i="dzT"></b><span data-i="dzS"></span><input type="file" id="fileIn" accept=".html,.htm,text/html" hidden></div>
       <div class="fileinfo" id="finfo" hidden><span id="fname"></span><button id="fclr" aria-label="✕">✕</button></div>
@@ -201,6 +203,8 @@ const t=k=>L[lang][k];
 const noteKey=p=>p.ttl===null?'expNone':p.ttl===60?'exp60':p.ttl===4320?'exp72':'expX';
 function setLang(l){
  lang=l;store.set('fw_lang',l);document.documentElement.lang=l;
+ $('pname').placeholder={fr:'Nom de la page (facultatif)',en:'Page name (optional)',it:'Nome della pagina (facoltativo)',tr:'Sayfa adı (isteğe bağlı)'}[l]||'Page name';
+ $('pname').setAttribute('aria-label',$('pname').placeholder);
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  $('langs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
  $('resN').textContent=t(noteKey(PROV[lastProv]));
@@ -292,7 +296,7 @@ async function deploy(){
   const raw=await r.text();if(!r.ok)throw new Error(p.name+' · HTTP '+r.status+': '+raw.slice(0,200));
   let d;try{d=JSON.parse(raw)}catch(e){d=/^https?:\/\//.test(raw.trim())?{url:raw.trim()}:null}
   const url=pickUrl(d);if(!url)throw new Error(t('badresp'));
-  const nm=tab==='file'&&fileName?fileName:((html.match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1]||'').trim()||t('pasted');
+  const nm=tab==='file'&&fileName?fileName:$('pname').value.trim()||((html.match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1]||'').trim()||t('pasted');
   lastName=nm;lastUrl=url;lastProv=pk;const ex=pickExpiry(d),ttl=ex?Math.max(1,Math.round((ex-Date.now())/60000)):p.ttl;
   hist.unshift({url,name:nm,ts:Date.now(),size:new Blob([html]).size,prov:pk,ttl});hist=hist.slice(0,10);store.set('fw_hist',hist);
   showRes(true,url);renderHist();
