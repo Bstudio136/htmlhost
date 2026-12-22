@@ -23,7 +23,7 @@ A lightweight, fast, client-side web interface delivered as a **single HTML file
 - **Drag & Drop Support**: Intuitive dropzone with visual hover feedback and file validation.
 - **Instant Deployment**: Sends HTML content directly to the Flexweg publishing endpoint (`https://www.flexweg.com/ai/publish`) via asynchronous `fetch` requests.
 - **One-Click Actions**: Copy the generated URL to your clipboard with visual confirmation or open the live page directly in a new tab.
-- **Ephemeral Hosting**: Generated links remain active for **24 hours**, making it ideal for quick previews, sharing prototypes, or testing snippets.
+- **Ephemeral Hosting**: Generated links remain active for **120 hours**, making it ideal for quick previews, sharing prototypes, or testing snippets.
 - **Modern Dark UI**: Sleek Slate & Indigo theme with smooth tab transitions, loading spinner states, and clear success/error feedback boxes.
 - **Zero Dependencies**: 100% standalone — no frameworks, no npm packages, and no external CDN scripts required.
 
@@ -53,12 +53,12 @@ This project is 100% static: no build step, no npm, no backend setup.
 2. Open `index.html` directly in any modern web browser.
 3. Choose **📝 Coller le code** (Paste code) or **📂 Fichier HTML** (Upload file).
 4. Click **🚀 Déployer sur Flexweg**.
-5. Copy or open your temporary live link (valid for 24 hours).
+5. Copy or open your temporary live link (valid for 120 hours).
 
 ## ⚙️ Configuration & Notes
 
 - **API Endpoint**: Deployments are sent via `POST` (JSON payload `{ "html": "..." }`) to `https://www.flexweg.com/ai/publish`.
-- **Link Expiration**: Hosted pages automatically expire after **24 hours**. Do not use this tool for permanent production hosting.
+- **Link Expiration**: Hosted pages automatically expire after **120 hours**. Do not use this tool for permanent production hosting.
 - **Accepted Formats**: File upload strictly validates `.html` and `.htm` extensions.
 
 ## 👨‍💻 Author
@@ -96,7 +96,7 @@ Une interface web légère, rapide et 100% côté client, livrée en **un seul f
 - **Glisser-Déposer (Drag & Drop)** : Zone de dépôt intuitive avec retour visuel au survol et validation du format de fichier.
 - **Déploiement Instantané** : Envoie le contenu HTML directement vers l'API de publication Flexweg (`https://www.flexweg.com/ai/publish`) via des requêtes asynchrones `fetch`.
 - **Actions en Un Clic** : Copiez l'URL générée dans le presse-papiers avec confirmation visuelle ou ouvrez la page en direct dans un nouvel onglet.
-- **Hébergement Éphémère** : Les liens générés restent actifs pendant **24 heures**, idéal pour des aperçus rapides, le partage de prototypes ou le test de code.
+- **Hébergement Éphémère** : Les liens générés restent actifs pendant **120 heures**, idéal pour des aperçus rapides, le partage de prototypes ou le test de code.
 - **Interface Sombre Moderne** : Thème élégant Slate & Indigo avec transitions d'onglets fluides, indicateur de chargement et encarts de statut clairs (succès/erreur).
 - **Zéro Dépendance** : 100% autonome — aucun framework, aucun paquet npm et aucun script CDN externe requis.
 
@@ -126,12 +126,12 @@ Ce projet est 100% statique : aucune étape de build, pas de npm, pas de backend
 2. Ouvrez `index.html` directement dans n'importe quel navigateur web moderne.
 3. Choisissez **📝 Coller le code** ou **📂 Fichier HTML**.
 4. Cliquez sur **🚀 Déployer sur Flexweg**.
-5. Copiez ou ouvrez votre lien temporaire en direct (valable 24 heures).
+5. Copiez ou ouvrez votre lien temporaire en direct (valable 120 heures).
 
 ## ⚙️ Configuration & Notes
 
 - **Point de Terminaison API** : Les déploiements sont envoyés via `POST` (charge utile JSON `{ "html": "..." }`) vers `https://www.flexweg.com/ai/publish`.
-- **Expiration des Liens** : Les pages hébergées expirent automatiquement après **24 heures**. Ne pas utiliser cet outil pour un hébergement de production permanent.
+- **Expiration des Liens** : Les pages hébergées expirent automatiquement après **120 heures**. Ne pas utiliser cet outil pour un hébergement de production permanent.
 - **Formats Acceptés** : L'import de fichier valide strictement les extensions `.html` et `.htm`.
 
 ## 👨‍💻 Auteur
@@ -169,7 +169,7 @@ Un'interfaccia web leggera, veloce e 100% lato client, distribuita come **un sin
 - **Supporto Drag & Drop**: Area di trascinamento intuitiva con feedback visivo al passaggio del mouse e convalida del file.
 - **Distribuzione Istantanea**: Invia il contenuto HTML direttamente all'endpoint di pubblicazione Flexweg (`https://www.flexweg.com/ai/publish`) tramite richieste asincrone `fetch`.
 - **Azioni con Un Clic**: Copia l'URL generato negli appunti con conferma visiva oppure apri direttamente la pagina live in una nuova scheda.
-- **Hosting Temporaneo**: I link generati rimangono attivi per **24 ore**, ideali per anteprime rapide, condivisione di prototipi o test di codice.
+- **Hosting Temporaneo**: I link generati rimangono attivi per **120 ore**, ideali per anteprime rapide, condivisione di prototipi o test di codice.
 - **Interfaccia Scura Moderna**: Elegante tema Slate & Indigo con transizioni fluide tra le schede, indicatore di caricamento e riquadri chiari per successo ed errori.
 - **Zero Dipendenze**: 100% autonomo — nessun framework, nessun pacchetto npm e nessuno script CDN esterno richiesto.
 
@@ -199,12 +199,12 @@ Questo progetto è 100% statico: nessuna fase di build, niente npm, nessun backe
 2. Apri `index.html` direttamente in un qualsiasi browser web moderno.
 3. Scegli **📝 Coller le code** (Incolla codice) o **📂 Fichier HTML** (Carica file).
 4. Clicca su **🚀 Déployer sur Flexweg**.
-5. Copia o apri il tuo link temporaneo live (valido per 24 ore).
+5. Copia o apri il tuo link temporaneo live (valido per 120 ore).
 
 ## ⚙️ Configurazione e Note
 
 - **Endpoint API**: Le pubblicazioni vengono inviate tramite `POST` (payload JSON `{ "html": "..." }`) a `https://www.flexweg.com/ai/publish`.
-- **Scadenza dei Link**: Le pagine ospitate scadono automaticamente dopo **24 ore**. Non utilizzare questo strumento per hosting di produzione permanente.
+- **Scadenza dei Link**: Le pagine ospitate scadono automaticamente dopo **120 ore**. Non utilizzare questo strumento per hosting di produzione permanente.
 - **Formati Accettati**: Il caricamento dei file convalida rigorosamente le estensioni `.html` e `.htm`.
 
 ## 👨‍💻 Autore
@@ -242,7 +242,7 @@ Flexweg API aracılığıyla statik HTML sayfalarını saniyeler içinde yayınl
 - **Sürükle ve Bırak Desteği**: Görsel üzerine gelme geri bildirimi ve dosya doğrulamasına sahip sezgisel bırakma alanı.
 - **Anında Yayınlama**: HTML içeriğini asenkron `fetch` istekleri aracılığıyla doğrudan Flexweg yayınlama uç noktasına (`https://www.flexweg.com/ai/publish`) gönderir.
 - **Tek Tıkla İşlemler**: Oluşturulan URL'yi görsel onayla panonuza kopyalayın veya canlı sayfayı doğrudan yeni bir sekmede açın.
-- **Geçici Barındırma**: Oluşturulan bağlantılar **24 saat** boyunca aktif kalır; hızlı önizlemeler, prototip paylaşımı veya kod testleri için idealdir.
+- **Geçici Barındırma**: Oluşturulan bağlantılar **120 saat** boyunca aktif kalır; hızlı önizlemeler, prototip paylaşımı veya kod testleri için idealdir.
 - **Modern Karanlık Arayüz**: Akıcı sekme geçişleri, yükleme göstergesi ve net başarı/hata bildirim kutuları ile şık Slate & Indigo teması.
 - **Sıfır Bağımlılık**: %100 bağımsız — framework, npm paketi veya harici CDN betiği gerektirmez.
 
@@ -272,12 +272,12 @@ Bu proje %100 statiktir: derleme adımı yok, npm yok, arka uç (backend) kurulu
 2. `index.html` dosyasını herhangi bir modern web tarayıcısında doğrudan açın.
 3. **📝 Coller le code** (Kodu yapıştır) veya **📂 Fichier HTML** (HTML dosyası yükle) sekmesini seçin.
 4. **🚀 Déployer sur Flexweg** butonuna tıklayın.
-5. Geçici canlı bağlantınızı kopyalayın veya açın (24 saat boyunca geçerlidir).
+5. Geçici canlı bağlantınızı kopyalayın veya açın (120 saat boyunca geçerlidir).
 
 ## ⚙️ Yapılandırma ve Notlar
 
 - **API Uç Noktası**: Yayınlamalar `POST` yöntemiyle (JSON yükü `{ "html": "..." }`) `https://www.flexweg.com/ai/publish` adresine gönderilir.
-- **Bağlantı Süresi**: Barındırılan sayfaların süresi **24 saat** sonra otomatik olarak dolar. Kalıcı üretim barındırması için kullanmayın.
+- **Bağlantı Süresi**: Barındırılan sayfaların süresi **120 saat** sonra otomatik olarak dolar. Kalıcı üretim barındırması için kullanmayın.
 - **Kabul Edilen Formatlar**: Dosya yükleme yalnızca `.html` ve `.htm` uzantılarını doğrular.
 
 ## 👨‍💻 Yazar
