@@ -194,7 +194,7 @@ it:{sub:"Pubblica HTML istantaneamente e condividi il link.",tabCode:"Incolla co
 tr:{sub:"HTML’i anında yayınlayın ve bağlantıyı paylaşın.",tabCode:"Kodu yapıştır",tabFile:"HTML dosyası",paste:"Yapıştır",preview:"Önizleme",tpl:"Şablon",clear:"Temizle",dzT:"Dosyanızı buraya sürükleyin",dzS:"veya göz atmak için tıklayın",devD:"Masaüstü",devT:"Tablet",devM:"Mobil",full:"Tam ekran",close:"Kapat",deploy:"Dağıt",busy:"Dağıtılıyor…",ok:"Dağıtım başarılı",fail:"Dağıtım başarısız",copy:"Bağlantıyı kopyala",copied:"Bağlantı kopyalandı",open:"Aç",share:"Paylaş",prov:"Barındırıcı",exp60:"Bu bağlantı 60 dakika içinde sona erer.",exp24:"Bu bağlantı 24 saat içinde sona erer.",exp120:"Bu bağlantı 10 gün içinde sona erer.",expX:"Bağlantının ömrü barındırıcıya bağlıdır.",expNone:"Bu bağlantı otomatik olarak sona ermez (hizmet garantisi yoktur).",hist:"Son dağıtımlarınız",none:"Henüz dağıtım yok. İlk bağlantınız burada görünecek.",del:"Kaldır",need:"Dağıtmadan önce HTML ekleyin veya dosya yükleyin.",bad:"Bu bir HTML dosyası değil (.html veya .htm).",empty:"Gösterilecek bir şey yok. Önizleme için kod yapıştırın.",by:"Geliştirici",chars:"karakter",lines:"satır",left:"dk kaldı",dead:"süresi doldu",pasted:"Kod yapıştırıldı",noclip:"Panoya erişim reddedildi. Ctrl+V kullanın.",timeout:"Sunucu yanıt vermiyor. Biraz sonra tekrar deneyin.",badresp:"Geçersiz sunucu yanıtı."}
 };
 const PROV={
-flexweg:{name:'Flexweg',tag:'10 j',ttl:14400,url:'https://www.flexweg.com/ai/publish',body:h=>({html:h})},
+flexweg:{name:'Flexweg',tag:'10 jours',ttl:14400,url:'https://www.flexweg.com/ai/publish',body:h=>({html:h})},
 cordium:{name:'Cordium',tag:'∞',ttl:null,url:'https://cordium.best/api/projects',body:h=>({title:'Flexweg page',html:h})}
 };
 const API_TIMEOUT=25000,$=id=>document.getElementById(id);
@@ -202,7 +202,7 @@ let lang='fr',tab='code',fileHtml='',fileName='',lastName='',lastUrl='',lastProv
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const t=k=>L[lang][k];
 const noteKey=p=>p.ttl===null?'expNone':p.ttl===60?'exp60':p.ttl===14400?'exp120':'expX';
-const dayU=()=>({en:'d',it:'g',tr:'g'}[lang]||'j');
+const dayU=(n=10)=>({en:n>1?'days':'day',it:n>1?'giorni':'giorno',tr:'gün'}[lang]||(n>1?'jours':'jour'));
 function setLang(l){
  lang=l;store.set('fw_lang',l);document.documentElement.lang=l;
  const fb=document.querySelector('#provs [data-p="flexweg"]');if(fb)fb.textContent=PROV.flexweg.name+' · 10 '+dayU();
@@ -333,7 +333,7 @@ function renderHist(){
   const pname=(PROV[h.prov]||PROV.flexweg).name,d=document.createElement('div');d.className='item'+(dead?' dead':'');
   const a=document.createElement('a');a.href=h.url;a.target='_blank';a.rel='noopener';a.textContent=h.url;
   const row=document.createElement('div');row.className='meta';const s=document.createElement('small');
-  const lt=!ttl?'':dead?t('dead'):left>=1440?Math.ceil(left/1440)+' '+dayU():left>=120?Math.ceil(left/60)+' h':Math.ceil(left)+' '+t('left');
+  const lt=!ttl?'':dead?t('dead'):left>=1440?Math.ceil(left/1440)+' '+dayU(Math.ceil(left/1440)):left>=120?Math.ceil(left/60)+' h':Math.ceil(left)+' '+t('left');
   const cd=new Date(h.ts).toLocaleString(({fr:'fr-FR',en:'en-GB',it:'it-IT',tr:'tr-TR'})[lang]||undefined,{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   s.textContent=[cd,pname,lt,fmt(h.size)].filter(Boolean).join(' · ');
   const c=document.createElement('button');c.className='chip';c.textContent='⧉';c.title=t('copy');c.onclick=()=>copy(h.url);c.hidden=!!dead;
